@@ -83,7 +83,8 @@ inline const char* START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQ
 
 struct Rng {
     u64 s;
-    explicit Rng(u64 seed) : s(seed * 0x9E3779B97F4A7C15ULL + 0x1234567) {}
-    u64 next() { u64 z = (s += 0x9E3779B97F4A7C15ULL); z = (z ^ z >> 30) * 0xBF58476D1CE4E5B9ULL; z = (z ^ z >> 27) * 0x94D049BB133111EBULL; return z ^ z >> 31; }
+    static u64 mix(u64 z) { z = (z ^ z >> 30) * 0xBF58476D1CE4E5B9ULL; z = (z ^ z >> 27) * 0x94D049BB133111EBULL; return z ^ z >> 31; }
+    explicit Rng(u64 seed) : s(mix(mix(seed + 0x9E3779B97F4A7C15ULL) ^ 0x1234567)) {}
+    u64 next() { return mix(s += 0x9E3779B97F4A7C15ULL); }
     u64 below(u64 n) { return next() % n; }
 };

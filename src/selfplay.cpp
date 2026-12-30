@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <mutex>
 #include <thread>
+#include <unordered_set>
 
 bool randomOpening(Rng& rng, Searcher& s, Position& p, std::vector<u64>& keys, std::string* moves, int limit) {
     p.setFen(START_FEN); keys.assign(1, p.key); if (moves) moves->clear();
@@ -52,13 +53,14 @@ static int play(Searcher* const s[2], Position p, std::vector<u64> keys, u64 nod
 u64 generate(const Net* net, const GenOptions& o) {
     FILE* f = nullptr; if (fopen_s(&f, o.out.c_str(), "ab") || !f) return 0;
     std::atomic<u64> total{0}; std::mutex mx; auto t0 = std::chrono::steady_clock::now(); auto shown = t0;
-    std::vector<std::thread> pool;
+    std::vector<std::thread> pool; std::unordered_set<u64> started;
     for (int t = 0; t < o.threads; t++) pool.emplace_back([&, t] {
         Tt tt; tt.resize(8); auto s = std::make_unique<Searcher>(tt, net); Searcher* both[2] = {s.get(), s.get()};
         Rng rng(o.seed * 1000 + t + 1); std::vector<u64> keys; std::vector<Packed> game; std::vector<u8> side; Position p;
         while (total < o.positions) {
             tt.clear(); s->clear();
             if (!randomOpening(rng, *s, p, keys, nullptr, 400)) continue;
+            { std::lock_guard lk(mx); if (!started.insert(p.key).second) continue; }
             game.clear(); side.clear();
             int res = play(both, p, keys, o.nodes, [&](const Position& q, const Result& r) {
                 if (q.checkers || isNoisy(r.best) || std::abs(r.score) > 4000) return;
