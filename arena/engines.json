@@ -1,0 +1,10 @@
+[
+  { "name": "Yapper", "path": "../yapper.exe", "referee": true, "options": { "Hash": 64 } },
+  { "name": "Mark", "path": "mark.exe" },
+  { "name": "Rybka 2.3.2a", "rating": 2991, "path": "C:/arena_3.5.1/Engines/Rybka/Rybkav2.3.2a.mp.x64.exe", "options": { "Hash": 64, "Max CPUs": 1 } },
+  { "name": "Spike 1.4", "path": "C:/arena_3.5.1/Engines/Spike/Spike1.4.exe", "options": { "Hash": 64, "Threads": 1, "OwnBook": false } },
+  { "name": "Hermann 2.8", "path": "C:/arena_3.5.1/Engines/Hermann/Hermann28_64.exe", "options": { "Hash": 64, "OwnBook": false } },
+  { "name": "SOS 5", "path": "C:/arena_3.5.1/Engines/SOS/SOS-51_Arena.exe", "options": { "Hash": 64, "OwnBook": false } },
+  { "name": "Ruffian 1.0.5", "path": "C:/arena_3.5.1/Engines/Ruffian/Ruffian_105.exe", "options": { "Hash": 64 } },
+  { "name": "AnMon 5.75", "path": "C:/arena_3.5.1/Engines/AnMon/AnMon_5.75.exe", "options": { "Hash": 64, "OwnBook": false } }
+]

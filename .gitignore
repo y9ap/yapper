@@ -1,0 +1,6 @@
+obj/
+*.exe
+*.pdb
+*.tmp
+arena/games.pgn
+arena/onest.woff2

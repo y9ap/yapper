@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yapper battleground</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><i class="guy"><b></b><b></b></i><h1>battleground</h1></header>
+  <form id="setup" class="pillow">
+    <label>fighter<select name="a"></select></label>
+    <label>against<select name="b"></select></label>
+    <label>games<input name="games" type="number" min="1" max="1000" value="10"></label>
+    <label>seconds each<input name="seconds" type="number" min="1" max="3600" value="12"></label>
+    <label>added per move<input name="inc" type="number" min="0" max="60" step="any" value="0.2"></label>
+    <label>boards<input name="boards" type="number" min="1" max="6" value="2"></label>
+    <button id="go">fight</button>
+  </form>
+  <section id="score" class="pillow red" hidden><div><span id="na"></span><strong id="sa">0</strong></div><p id="sum"></p><div><strong id="sb">0</strong><span id="nb"></span></div></section>
+  <section id="boards"><p class="pillow empty">pick two engines and hit fight.</p></section>
+  <section id="past" class="pillow" hidden><h2>past games</h2><p>copy a game, then paste it into chess.com's analysis page.</p><ol></ol><a href="/games.pgn" download="yapper-games.pgn">download every game</a></section>
+  <section id="training" class="pillow cream" hidden><h2>training</h2><ol></ol></section>
+</main>
+<script src="app.js"></script>
+</html>
